@@ -1,0 +1,20 @@
+{
+  "servers": {
+    "nuxt": {
+      "url": "https://nuxt.com/mcp"
+    },
+    "nuxt-ui": {
+      "url": "https://ui.nuxt.com/mcp"
+    },
+    "nac-schema-inspector": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-server-fetch-typescript"
+      ],
+      "env": {
+        "ALLOWED_URLS": "[\"http://localhost:3000/api/inspector/schema?format=md\"]"
+      }
+    }
+  }
+}

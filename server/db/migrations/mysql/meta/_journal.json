@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1797726930957,
+      "tag": "0000_whole_owl",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1797734160308,
+      "tag": "0001_faulty_silver_fox",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1797734951346,
+      "tag": "0002_even_norrin_radd",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1797804775519,
+      "tag": "0003_facebook_login",
+      "breakpoints": true
+    }
+  ]
+}

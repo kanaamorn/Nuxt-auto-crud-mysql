@@ -1,0 +1,371 @@
+diff --git a/dist/runtime/server/api/[model]/[id].delete.js b/dist/runtime/server/api/[model]/[id].delete.js
+--- a/dist/runtime/server/api/[model]/[id].delete.js
++++ b/dist/runtime/server/api/[model]/[id].delete.js
+@@ -13,10 +13,11 @@
+   const isGuest = !session?.user;
+   const table = getTableForModel(model);
+   const singularName = getModelSingularName(model);
+-  const deletedRecord = await db.delete(table).where(eq(table.id, Number(id))).returning().get();
++  const [deletedRecord] = await db.select().from(table).where(eq(table.id, Number(id))).limit(1);
+   if (!deletedRecord) {
+     throw new RecordNotFoundError(`${singularName} not found`);
+   }
++  await db.delete(table).where(eq(table.id, Number(id)));
+   broadcast("crud", {
+     table: model,
+     action: "delete",
+diff --git a/dist/runtime/server/api/[model]/[id].get.js b/dist/runtime/server/api/[model]/[id].get.js
+--- a/dist/runtime/server/api/[model]/[id].get.js
++++ b/dist/runtime/server/api/[model]/[id].get.js
+@@ -12,7 +12,7 @@
+   const session = await getUserSession(event);
+   const isGuest = !session?.user;
+   const table = getTableForModel(model);
+-  const record = await db.select().from(table).where(eq(table.id, Number(id))).get();
++  const [record] = await db.select().from(table).where(eq(table.id, Number(id))).limit(1);
+   if (!record) {
+     throw new RecordNotFoundError();
+   }
+diff --git a/dist/runtime/server/api/[model]/[id].patch.js b/dist/runtime/server/api/[model]/[id].patch.js
+--- a/dist/runtime/server/api/[model]/[id].patch.js
++++ b/dist/runtime/server/api/[model]/[id].patch.js
+@@ -35,7 +35,8 @@
+     }
+   } catch {
+   }
+-  const updatedRecord = await db.update(table).set(payload).where(eq(table.id, Number(id))).returning().get();
++  await db.update(table).set(payload).where(eq(table.id, Number(id)));
++  const [updatedRecord] = await db.select().from(table).where(eq(table.id, Number(id))).limit(1);
+   if (!updatedRecord) {
+     throw new RecordNotFoundError();
+   }
+diff --git a/dist/runtime/server/api/[model]/index.get.js b/dist/runtime/server/api/[model]/index.get.js
+--- a/dist/runtime/server/api/[model]/index.get.js
++++ b/dist/runtime/server/api/[model]/index.get.js
+@@ -54,6 +54,6 @@
+     query = query.where(and(...filters));
+   }
+   const isGuest = !userId;
+-  const results = await query.orderBy(desc(table.id)).all();
++  const results = await query.orderBy(desc(table.id));
+   return results.map((item) => formatResourceResult(model, item, isGuest));
+ });
+diff --git a/dist/runtime/server/api/[model]/index.post.js b/dist/runtime/server/api/[model]/index.post.js
+--- a/dist/runtime/server/api/[model]/index.post.js
++++ b/dist/runtime/server/api/[model]/index.post.js
+@@ -1,4 +1,5 @@
+-import { eventHandler, getRouterParams, readBody } from "h3";
++import { createError, eventHandler, getRouterParams, readBody } from "h3";
++import { eq } from "drizzle-orm";
+ import { getUserSession } from "#imports";
+ import { getTableForModel, getZodSchema } from "../../utils/modelMapper.js";
+ import { db } from "hub:db";
+@@ -31,7 +32,14 @@
+     }
+   } catch {
+   }
+-  const newRecord = await db.insert(table).values(payload).returning().get();
++  const [insertedId] = await db.insert(table).values(payload).$returningId();
++  if (!insertedId) {
++    throw createError({ statusCode: 500, message: "Created record ID was not returned." });
++  }
++  const [newRecord] = await db.select().from(table).where(eq(table.id, insertedId.id)).limit(1);
++  if (!newRecord) {
++    throw createError({ statusCode: 500, message: "Created record could not be loaded." });
++  }
+   broadcast("crud", {
+     table: model,
+     action: "create",
+diff --git a/dist/runtime/server/api/_meta.get.js b/dist/runtime/server/api/_meta.get.js
+--- a/dist/runtime/server/api/_meta.get.js
++++ b/dist/runtime/server/api/_meta.get.js
+@@ -1,7 +1,7 @@
+ import { eventHandler, getQuery, getHeader } from "h3";
+ import { getTableForModel, getAvailableModels } from "../utils/modelMapper.js";
+ import { getTableColumns as getDrizzleTableColumns } from "drizzle-orm";
+-import { getTableConfig } from "drizzle-orm/sqlite-core";
++import { getTableConfig } from "drizzle-orm/mysql-core";
+ import { PROTECTED_FIELDS, HIDDEN_FIELDS } from "../utils/constants.js";
+ import { db } from "hub:db";
+ import { ensureAuthenticated } from "../utils/auth.js";
+@@ -24,7 +24,7 @@
+           const foreignTable = col.referenceConfig.foreignTable;
+           references = foreignTable[Symbol.for("drizzle:Name")] || foreignTable.name;
+         }
+-        const semanticType = col.columnType.toLowerCase().replace("sqlite", "");
++        const semanticType = col.dataType;
+         return {
+           name,
+           type: semanticType,
+diff --git a/dist/runtime/server/types.d.ts b/dist/runtime/server/types.d.ts
+--- a/dist/runtime/server/types.d.ts
++++ b/dist/runtime/server/types.d.ts
+@@ -1,5 +1,5 @@
+-import type { BaseSQLiteDatabase, SQLiteTable, SQLiteColumn } from 'drizzle-orm/sqlite-core';
+-export type ModuleDatabase = BaseSQLiteDatabase<'async' | 'sync', unknown, Record<string, unknown>>;
+-export type TableWithId = SQLiteTable & {
+-    id: SQLiteColumn;
++import type { AnyMySqlColumn, MySqlDatabase, MySqlTable } from 'drizzle-orm/mysql-core';
++export type ModuleDatabase = MySqlDatabase<any, any, Record<string, unknown>>;
++export type TableWithId = MySqlTable & {
++    id: AnyMySqlColumn;
+ };
+diff --git a/dist/runtime/server/utils/auth.js b/dist/runtime/server/utils/auth.js
+--- a/dist/runtime/server/utils/auth.js
++++ b/dist/runtime/server/utils/auth.js
+@@ -48,7 +48,7 @@
+               const hasUserId = "userId" in table;
+               if (hasCreatedBy || hasUserId) {
+                 const query2 = db.select().from(table).where(eq(table.id, Number(context.id)));
+-                const record = await query2.get();
++                const [record] = await query2.limit(1);
+                 if (record) {
+                   if (hasCreatedBy) {
+                     if (String(record.createdBy) === String(user.id)) return true;
+diff --git a/dist/runtime/server/utils/modelMapper.d.ts b/dist/runtime/server/utils/modelMapper.d.ts
+--- a/dist/runtime/server/utils/modelMapper.d.ts
++++ b/dist/runtime/server/utils/modelMapper.d.ts
+@@ -1,4 +1,4 @@
+-import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
++import type { MySqlTable } from 'drizzle-orm/mysql-core';
+ import type { z } from 'zod';
+ export declare const customUpdatableFields: Record<string, string[]>;
+ export declare const customHiddenFields: Record<string, string[]>;
+@@ -6,7 +6,7 @@
+ /**
+  * @throws 404 if modelName is not found in tableMap.
+  */
+-export declare function getTableForModel(modelName: string): SQLiteTable;
++export declare function getTableForModel(modelName: string): MySqlTable;
+ export declare function getUpdatableFields(modelName: string): string[];
+ /**
+  * Filters and coerces data for updates, handling timestamp conversion.
+diff --git a/dist/runtime/server/utils/schema.js b/dist/runtime/server/utils/schema.js
+--- a/dist/runtime/server/utils/schema.js
++++ b/dist/runtime/server/utils/schema.js
+@@ -1,5 +1,5 @@
+ import { getTableColumns } from "drizzle-orm";
+-import { getTableConfig } from "drizzle-orm/sqlite-core";
++import { getTableConfig } from "drizzle-orm/mysql-core";
+ import { modelTableMap } from "./modelMapper.js";
+ export function drizzleTableToFields(table, resourceName) {
+   const columns = getTableColumns(table);
+@@ -50,7 +50,7 @@
+   if (column.dataType === "date" || column.dataType === "string" && (column.name.endsWith("_at") || column.name.endsWith("At"))) {
+     return { type: "date" };
+   }
+-  if (column.dataType === "number" || column.columnType === "SQLiteInteger" || column.columnType === "SQLiteReal") {
++  if (column.dataType === "number") {
+     if (column.name.endsWith("_at") || column.name.endsWith("At")) {
+       return { type: "date" };
+     }
+diff --git a/src/runtime/server/api/[model]/[id].delete.ts b/src/runtime/server/api/[model]/[id].delete.ts
+--- a/src/runtime/server/api/[model]/[id].delete.ts
++++ b/src/runtime/server/api/[model]/[id].delete.ts
+@@ -23,15 +23,13 @@
+   const table = getTableForModel(model) as TableWithId
+   const singularName = getModelSingularName(model)
+ 
+-  const deletedRecord = await db
+-    .delete(table)
+-    .where(eq(table.id, Number(id)))
+-    .returning()
+-    .get() as Record<string, unknown>
++  const [deletedRecord] = await db.select().from(table).where(eq(table.id, Number(id))).limit(1) as Record<string, unknown>[]
+ 
+   if (!deletedRecord) {
+     throw new RecordNotFoundError(`${singularName} not found`)
+   }
++
++  await db.delete(table).where(eq(table.id, Number(id)))
+ 
+   broadcast('crud', {
+     table: model,
+diff --git a/src/runtime/server/api/[model]/[id].get.ts b/src/runtime/server/api/[model]/[id].get.ts
+--- a/src/runtime/server/api/[model]/[id].get.ts
++++ b/src/runtime/server/api/[model]/[id].get.ts
+@@ -22,11 +22,11 @@
+ 
+   const table = getTableForModel(model) as TableWithId
+ 
+-  const record = await db
++  const [record] = await db
+     .select()
+     .from(table)
+     .where(eq(table.id, Number(id)))
+-    .get()
++    .limit(1)
+ 
+   if (!record) {
+     throw new RecordNotFoundError()
+diff --git a/src/runtime/server/api/[model]/[id].patch.ts b/src/runtime/server/api/[model]/[id].patch.ts
+--- a/src/runtime/server/api/[model]/[id].patch.ts
++++ b/src/runtime/server/api/[model]/[id].patch.ts
+@@ -61,12 +61,8 @@
+     // No session available
+   }
+ 
+-  const updatedRecord = await db
+-    .update(table)
+-    .set(payload)
+-    .where(eq(table.id, Number(id)))
+-    .returning()
+-    .get() as Record<string, unknown>
++  await db.update(table).set(payload).where(eq(table.id, Number(id)))
++  const [updatedRecord] = await db.select().from(table).where(eq(table.id, Number(id))).limit(1) as Record<string, unknown>[]
+ 
+   if (!updatedRecord) {
+     throw new RecordNotFoundError()
+diff --git a/src/runtime/server/api/[model]/index.get.ts b/src/runtime/server/api/[model]/index.get.ts
+--- a/src/runtime/server/api/[model]/index.get.ts
++++ b/src/runtime/server/api/[model]/index.get.ts
+@@ -87,7 +87,7 @@
+ 
+   const isGuest = !userId // Result formatting control
+ 
+-  const results = await query.orderBy(desc(table.id)).all()
++  const results = await query.orderBy(desc(table.id))
+ 
+   return results.map((item: Record<string, unknown>) => formatResourceResult(model, item, isGuest))
+ })
+diff --git a/src/runtime/server/api/[model]/index.post.ts b/src/runtime/server/api/[model]/index.post.ts
+--- a/src/runtime/server/api/[model]/index.post.ts
++++ b/src/runtime/server/api/[model]/index.post.ts
+@@ -1,9 +1,10 @@
+ // server/api/[model]/index.post.ts
+-import { eventHandler, getRouterParams, readBody } from 'h3'
++import { createError, eventHandler, getRouterParams, readBody } from 'h3'
+ import type { H3Event } from 'h3'
+ // @ts-expect-error - '#imports' is a virtual alias
+ import { getUserSession } from '#imports'
+ import { getTableForModel, getZodSchema } from '../../utils/modelMapper'
++import { eq } from 'drizzle-orm'
+ // @ts-expect-error - 'hub:db' is a virtual alias
+ import { db } from 'hub:db'
+ import { ensureResourceAccess, formatResourceResult, hashPayloadFields } from '../../utils/handler'
+@@ -50,7 +51,14 @@
+     // No session available
+   }
+ 
+-  const newRecord = await db.insert(table).values(payload).returning().get() as Record<string, unknown>
++  const [insertedId] = await db.insert(table).values(payload).$returningId()
++  if (!insertedId) {
++    throw createError({ statusCode: 500, message: 'Created record ID was not returned.' })
++  }
++  const [newRecord] = await db.select().from(table).where(eq(table.id, insertedId.id)).limit(1) as Record<string, unknown>[]
++  if (!newRecord) {
++    throw createError({ statusCode: 500, message: 'Created record could not be loaded.' })
++  }
+ 
+   broadcast('crud', {
+     table: model,
+diff --git a/src/runtime/server/api/_meta.get.ts b/src/runtime/server/api/_meta.get.ts
+--- a/src/runtime/server/api/_meta.get.ts
++++ b/src/runtime/server/api/_meta.get.ts
+@@ -1,7 +1,7 @@
+ import { eventHandler, getQuery, getHeader } from 'h3'
+ import { getTableForModel, getAvailableModels } from '../utils/modelMapper'
+ import { getTableColumns as getDrizzleTableColumns } from 'drizzle-orm'
+-import { getTableConfig } from 'drizzle-orm/sqlite-core'
++import { getTableConfig } from 'drizzle-orm/mysql-core'
+ import { PROTECTED_FIELDS, HIDDEN_FIELDS } from '../utils/constants'
+ // @ts-expect-error - 'hub:db' is a virtual alias
+ import { db } from 'hub:db'
+@@ -41,7 +41,7 @@
+             references = foreignTable[Symbol.for('drizzle:Name')] || foreignTable.name
+           }
+ 
+-          const semanticType = col.columnType.toLowerCase().replace('sqlite', '')
++          const semanticType = col.dataType
+ 
+           return {
+             name,
+diff --git a/src/runtime/server/types.ts b/src/runtime/server/types.ts
+--- a/src/runtime/server/types.ts
++++ b/src/runtime/server/types.ts
+@@ -1,5 +1,5 @@
+-import type { BaseSQLiteDatabase, SQLiteTable, SQLiteColumn } from 'drizzle-orm/sqlite-core'
++import type { AnyMySqlColumn, MySqlDatabase, MySqlTable } from 'drizzle-orm/mysql-core'
+ 
+-export type ModuleDatabase = BaseSQLiteDatabase<'async' | 'sync', unknown, Record<string, unknown>>
++export type ModuleDatabase = MySqlDatabase<any, any, Record<string, unknown>>
+ 
+-export type TableWithId = SQLiteTable & { id: SQLiteColumn }
++export type TableWithId = MySqlTable & { id: AnyMySqlColumn }
+diff --git a/src/runtime/server/utils/auth.ts b/src/runtime/server/utils/auth.ts
+--- a/src/runtime/server/utils/auth.ts
++++ b/src/runtime/server/utils/auth.ts
+@@ -83,7 +83,7 @@
+               if (hasCreatedBy || hasUserId) {
+                 // @ts-expect-error - table is dynamic
+                 const query = db.select().from(table).where(eq(table.id, Number(context.id)))
+-                const record = await query.get()
++                const [record] = await query.limit(1)
+ 
+                 if (record) {
+                   // Check createdBy
+diff --git a/src/runtime/server/utils/modelMapper.ts b/src/runtime/server/utils/modelMapper.ts
+--- a/src/runtime/server/utils/modelMapper.ts
++++ b/src/runtime/server/utils/modelMapper.ts
+@@ -4,7 +4,7 @@
+ import pluralize from 'pluralize'
+ import { pascalCase } from 'scule'
+ import { getTableColumns as getDrizzleTableColumns, getTableName } from 'drizzle-orm'
+-import type { SQLiteTable } from 'drizzle-orm/sqlite-core'
++import type { MySqlTable } from 'drizzle-orm/mysql-core'
+ import { createError } from 'h3'
+ import { useRuntimeConfig } from '#imports'
+ import { createInsertSchema } from 'drizzle-zod'
+@@ -44,7 +44,7 @@
+ /**
+  * @throws 404 if modelName is not found in tableMap.
+  */
+-export function getTableForModel(modelName: string): SQLiteTable {
++export function getTableForModel(modelName: string): MySqlTable {
+   const table = modelTableMap[modelName]
+ 
+   if (!table) {
+@@ -55,7 +55,7 @@
+     })
+   }
+ 
+-  return table as SQLiteTable
++  return table as MySqlTable
+ }
+ 
+ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+diff --git a/src/runtime/server/utils/schema.ts b/src/runtime/server/utils/schema.ts
+--- a/src/runtime/server/utils/schema.ts
++++ b/src/runtime/server/utils/schema.ts
+@@ -1,5 +1,5 @@
+ import { getTableColumns } from 'drizzle-orm'
+-import { getTableConfig } from 'drizzle-orm/sqlite-core'
++import { getTableConfig } from 'drizzle-orm/mysql-core'
+ import { modelTableMap } from './modelMapper'
+ 
+ export interface Field {
+@@ -86,7 +86,7 @@
+     return { type: 'date' }
+   }
+ 
+-  if (column.dataType === 'number' || column.columnType === 'SQLiteInteger' || column.columnType === 'SQLiteReal') {
++  if (column.dataType === 'number') {
+     // Check if it is a timestamp
+     if (column.name.endsWith('_at') || column.name.endsWith('At')) {
+       return { type: 'date' }
+diff --git a/dist/runtime/server/tsconfig.json b/dist/runtime/server/tsconfig.json
+--- a/dist/runtime/server/tsconfig.json
++++ b/dist/runtime/server/tsconfig.json
+@@ -1,3 +1,3 @@
+ {
+-  "extends": "../../../.nuxt/tsconfig.server.json",
++  "extends": "../../../../../.nuxt/tsconfig.server.json",
+ }
+diff --git a/src/runtime/server/tsconfig.json b/src/runtime/server/tsconfig.json
+--- a/src/runtime/server/tsconfig.json
++++ b/src/runtime/server/tsconfig.json
+@@ -1,3 +1,3 @@
+ {
+-  "extends": "../../../.nuxt/tsconfig.server.json",
++  "extends": "../../../../../.nuxt/tsconfig.server.json",
+ }

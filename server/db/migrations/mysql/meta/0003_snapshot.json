@@ -1,0 +1,1254 @@
+{
+    "version":  "5",
+    "dialect":  "mysql",
+    "id":  "81257f88-291c-431d-b7bd-2ce82123f1dc",
+    "prevId":  "bcdf5e6c-21a5-4edf-ae54-c2b031deaa08",
+    "tables":  {
+                   "categories":  {
+                                      "name":  "categories",
+                                      "columns":  {
+                                                      "id":  {
+                                                                 "name":  "id",
+                                                                 "type":  "int",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  true,
+                                                                 "autoincrement":  true
+                                                             },
+                                                      "status":  {
+                                                                     "name":  "status",
+                                                                     "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  false,
+                                                                     "autoincrement":  false,
+                                                                     "default":  "\u0027active\u0027"
+                                                                 },
+                                                      "created_at":  {
+                                                                         "name":  "created_at",
+                                                                         "type":  "timestamp",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false,
+                                                                         "default":  "(now())"
+                                                                     },
+                                                      "updated_at":  {
+                                                                         "name":  "updated_at",
+                                                                         "type":  "timestamp",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  true,
+                                                                         "autoincrement":  false,
+                                                                         "default":  "(now())"
+                                                                     },
+                                                      "deleted_at":  {
+                                                                         "name":  "deleted_at",
+                                                                         "type":  "timestamp",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  false,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                      "created_by":  {
+                                                                         "name":  "created_by",
+                                                                         "type":  "int",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  false,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                      "updated_by":  {
+                                                                         "name":  "updated_by",
+                                                                         "type":  "int",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  false,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                      "name":  {
+                                                                   "name":  "name",
+                                                                   "type":  "varchar(255)",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  true,
+                                                                   "autoincrement":  false
+                                                               },
+                                                      "description":  {
+                                                                          "name":  "description",
+                                                                          "type":  "text",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                      "slug":  {
+                                                                   "name":  "slug",
+                                                                   "type":  "varchar(255)",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  true,
+                                                                   "autoincrement":  false
+                                                               },
+                                                      "type":  {
+                                                                   "name":  "type",
+                                                                   "type":  "enum(\u0027post\u0027,\u0027product\u0027,\u0027service\u0027)",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  true,
+                                                                   "autoincrement":  false,
+                                                                   "default":  "\u0027post\u0027"
+                                                               }
+                                                  },
+                                      "indexes":  {
+
+                                                  },
+                                      "foreignKeys":  {
+
+                                                      },
+                                      "compositePrimaryKeys":  {
+                                                                   "categories_id":  {
+                                                                                         "name":  "categories_id",
+                                                                                         "columns":  [
+                                                                                                         "id"
+                                                                                                     ]
+                                                                                     }
+                                                               },
+                                      "uniqueConstraints":  {
+                                                                "categories_slug_unique":  {
+                                                                                               "name":  "categories_slug_unique",
+                                                                                               "columns":  [
+                                                                                                               "slug"
+                                                                                                           ]
+                                                                                           }
+                                                            },
+                                      "checkConstraint":  {
+
+                                                          }
+                                  },
+                   "comments":  {
+                                    "name":  "comments",
+                                    "columns":  {
+                                                    "id":  {
+                                                               "name":  "id",
+                                                               "type":  "int",
+                                                               "primaryKey":  false,
+                                                               "notNull":  true,
+                                                               "autoincrement":  true
+                                                           },
+                                                    "status":  {
+                                                                   "name":  "status",
+                                                                   "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  false,
+                                                                   "autoincrement":  false,
+                                                                   "default":  "\u0027active\u0027"
+                                                               },
+                                                    "created_at":  {
+                                                                       "name":  "created_at",
+                                                                       "type":  "timestamp",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true,
+                                                                       "autoincrement":  false,
+                                                                       "default":  "(now())"
+                                                                   },
+                                                    "updated_at":  {
+                                                                       "name":  "updated_at",
+                                                                       "type":  "timestamp",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  true,
+                                                                       "autoincrement":  false,
+                                                                       "default":  "(now())"
+                                                                   },
+                                                    "deleted_at":  {
+                                                                       "name":  "deleted_at",
+                                                                       "type":  "timestamp",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  false,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                    "created_by":  {
+                                                                       "name":  "created_by",
+                                                                       "type":  "int",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  false,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                    "updated_by":  {
+                                                                       "name":  "updated_by",
+                                                                       "type":  "int",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  false,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                    "content":  {
+                                                                    "name":  "content",
+                                                                    "type":  "text",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                    "resource_type":  {
+                                                                          "name":  "resource_type",
+                                                                          "type":  "varchar(100)",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                    "resource_id":  {
+                                                                        "name":  "resource_id",
+                                                                        "type":  "int",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                    "author_id":  {
+                                                                      "name":  "author_id",
+                                                                      "type":  "int",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  false,
+                                                                      "autoincrement":  false
+                                                                  },
+                                                    "author_name":  {
+                                                                        "name":  "author_name",
+                                                                        "type":  "varchar(255)",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                    "author_email":  {
+                                                                         "name":  "author_email",
+                                                                         "type":  "varchar(255)",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  false,
+                                                                         "autoincrement":  false
+                                                                     },
+                                                    "rating":  {
+                                                                   "name":  "rating",
+                                                                   "type":  "int",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  false,
+                                                                   "autoincrement":  false
+                                                               },
+                                                    "is_approved":  {
+                                                                        "name":  "is_approved",
+                                                                        "type":  "boolean",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false,
+                                                                        "default":  false
+                                                                    }
+                                                },
+                                    "indexes":  {
+                                                    "resource_idx":  {
+                                                                         "name":  "resource_idx",
+                                                                         "columns":  [
+                                                                                         "resource_type",
+                                                                                         "resource_id"
+                                                                                     ],
+                                                                         "isUnique":  false
+                                                                     }
+                                                },
+                                    "foreignKeys":  {
+                                                        "comments_author_id_users_id_fk":  {
+                                                                                               "name":  "comments_author_id_users_id_fk",
+                                                                                               "tableFrom":  "comments",
+                                                                                               "tableTo":  "users",
+                                                                                               "columnsFrom":  [
+                                                                                                                   "author_id"
+                                                                                                               ],
+                                                                                               "columnsTo":  [
+                                                                                                                 "id"
+                                                                                                             ],
+                                                                                               "onDelete":  "no action",
+                                                                                               "onUpdate":  "no action"
+                                                                                           }
+                                                    },
+                                    "compositePrimaryKeys":  {
+                                                                 "comments_id":  {
+                                                                                     "name":  "comments_id",
+                                                                                     "columns":  [
+                                                                                                     "id"
+                                                                                                 ]
+                                                                                 }
+                                                             },
+                                    "uniqueConstraints":  {
+
+                                                          },
+                                    "checkConstraint":  {
+
+                                                        }
+                                },
+                   "permissions":  {
+                                       "name":  "permissions",
+                                       "columns":  {
+                                                       "id":  {
+                                                                  "name":  "id",
+                                                                  "type":  "int",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  true
+                                                              },
+                                                       "status":  {
+                                                                      "name":  "status",
+                                                                      "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  false,
+                                                                      "autoincrement":  false,
+                                                                      "default":  "\u0027active\u0027"
+                                                                  },
+                                                       "created_at":  {
+                                                                          "name":  "created_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "autoincrement":  false,
+                                                                          "default":  "(now())"
+                                                                      },
+                                                       "updated_at":  {
+                                                                          "name":  "updated_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "autoincrement":  false,
+                                                                          "default":  "(now())"
+                                                                      },
+                                                       "deleted_at":  {
+                                                                          "name":  "deleted_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                       "created_by":  {
+                                                                          "name":  "created_by",
+                                                                          "type":  "int",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                       "updated_by":  {
+                                                                          "name":  "updated_by",
+                                                                          "type":  "int",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                       "name":  {
+                                                                    "name":  "name",
+                                                                    "type":  "varchar(255)",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                },
+                                                       "description":  {
+                                                                           "name":  "description",
+                                                                           "type":  "text",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  false,
+                                                                           "autoincrement":  false
+                                                                       },
+                                                       "code":  {
+                                                                    "name":  "code",
+                                                                    "type":  "enum(\u0027list\u0027,\u0027list_all\u0027,\u0027list_own\u0027,\u0027create\u0027,\u0027read\u0027,\u0027read_own\u0027,\u0027update\u0027,\u0027delete\u0027,\u0027update_own\u0027,\u0027delete_own\u0027,\u0027update_status\u0027)",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false
+                                                                }
+                                                   },
+                                       "indexes":  {
+
+                                                   },
+                                       "foreignKeys":  {
+
+                                                       },
+                                       "compositePrimaryKeys":  {
+                                                                    "permissions_id":  {
+                                                                                           "name":  "permissions_id",
+                                                                                           "columns":  [
+                                                                                                           "id"
+                                                                                                       ]
+                                                                                       }
+                                                                },
+                                       "uniqueConstraints":  {
+
+                                                             },
+                                       "checkConstraint":  {
+
+                                                           }
+                                   },
+                   "posts":  {
+                                 "name":  "posts",
+                                 "columns":  {
+                                                 "id":  {
+                                                            "name":  "id",
+                                                            "type":  "int",
+                                                            "primaryKey":  false,
+                                                            "notNull":  true,
+                                                            "autoincrement":  true
+                                                        },
+                                                 "status":  {
+                                                                "name":  "status",
+                                                                "type":  "enum(\u0027draft\u0027,\u0027active\u0027,\u0027archived\u0027)",
+                                                                "primaryKey":  false,
+                                                                "notNull":  false,
+                                                                "autoincrement":  false,
+                                                                "default":  "\u0027draft\u0027"
+                                                            },
+                                                 "created_at":  {
+                                                                    "name":  "created_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "(now())"
+                                                                },
+                                                 "updated_at":  {
+                                                                    "name":  "updated_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "(now())"
+                                                                },
+                                                 "deleted_at":  {
+                                                                    "name":  "deleted_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "created_by":  {
+                                                                    "name":  "created_by",
+                                                                    "type":  "int",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "updated_by":  {
+                                                                    "name":  "updated_by",
+                                                                    "type":  "int",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "title":  {
+                                                               "name":  "title",
+                                                               "type":  "varchar(255)",
+                                                               "primaryKey":  false,
+                                                               "notNull":  true,
+                                                               "autoincrement":  false
+                                                           },
+                                                 "slug":  {
+                                                              "name":  "slug",
+                                                              "type":  "varchar(255)",
+                                                              "primaryKey":  false,
+                                                              "notNull":  true,
+                                                              "autoincrement":  false
+                                                          },
+                                                 "content":  {
+                                                                 "name":  "content",
+                                                                 "type":  "text",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  false,
+                                                                 "autoincrement":  false
+                                                             },
+                                                 "excerpt":  {
+                                                                 "name":  "excerpt",
+                                                                 "type":  "text",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  false,
+                                                                 "autoincrement":  false
+                                                             },
+                                                 "cover_image":  {
+                                                                     "name":  "cover_image",
+                                                                     "type":  "varchar(512)",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  false,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                 "category_id":  {
+                                                                     "name":  "category_id",
+                                                                     "type":  "int",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  false,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                 "is_published":  {
+                                                                      "name":  "is_published",
+                                                                      "type":  "boolean",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  false,
+                                                                      "autoincrement":  false,
+                                                                      "default":  false
+                                                                  },
+                                                 "published_at":  {
+                                                                      "name":  "published_at",
+                                                                      "type":  "timestamp",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  false,
+                                                                      "autoincrement":  false
+                                                                  }
+                                             },
+                                 "indexes":  {
+
+                                             },
+                                 "foreignKeys":  {
+                                                     "posts_category_id_categories_id_fk":  {
+                                                                                                "name":  "posts_category_id_categories_id_fk",
+                                                                                                "tableFrom":  "posts",
+                                                                                                "tableTo":  "categories",
+                                                                                                "columnsFrom":  [
+                                                                                                                    "category_id"
+                                                                                                                ],
+                                                                                                "columnsTo":  [
+                                                                                                                  "id"
+                                                                                                              ],
+                                                                                                "onDelete":  "no action",
+                                                                                                "onUpdate":  "no action"
+                                                                                            }
+                                                 },
+                                 "compositePrimaryKeys":  {
+                                                              "posts_id":  {
+                                                                               "name":  "posts_id",
+                                                                               "columns":  [
+                                                                                               "id"
+                                                                                           ]
+                                                                           }
+                                                          },
+                                 "uniqueConstraints":  {
+                                                           "posts_slug_unique":  {
+                                                                                     "name":  "posts_slug_unique",
+                                                                                     "columns":  [
+                                                                                                     "slug"
+                                                                                                 ]
+                                                                                 }
+                                                       },
+                                 "checkConstraint":  {
+
+                                                     }
+                             },
+                   "resources":  {
+                                     "name":  "resources",
+                                     "columns":  {
+                                                     "id":  {
+                                                                "name":  "id",
+                                                                "type":  "int",
+                                                                "primaryKey":  false,
+                                                                "notNull":  true,
+                                                                "autoincrement":  true
+                                                            },
+                                                     "status":  {
+                                                                    "name":  "status",
+                                                                    "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "\u0027active\u0027"
+                                                                },
+                                                     "created_at":  {
+                                                                        "name":  "created_at",
+                                                                        "type":  "timestamp",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false,
+                                                                        "default":  "(now())"
+                                                                    },
+                                                     "updated_at":  {
+                                                                        "name":  "updated_at",
+                                                                        "type":  "timestamp",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false,
+                                                                        "default":  "(now())"
+                                                                    },
+                                                     "deleted_at":  {
+                                                                        "name":  "deleted_at",
+                                                                        "type":  "timestamp",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                     "created_by":  {
+                                                                        "name":  "created_by",
+                                                                        "type":  "int",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                     "updated_by":  {
+                                                                        "name":  "updated_by",
+                                                                        "type":  "int",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                     "name":  {
+                                                                  "name":  "name",
+                                                                  "type":  "varchar(255)",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                     "description":  {
+                                                                         "name":  "description",
+                                                                         "type":  "text",
+                                                                         "primaryKey":  false,
+                                                                         "notNull":  false,
+                                                                         "autoincrement":  false
+                                                                     }
+                                                 },
+                                     "indexes":  {
+
+                                                 },
+                                     "foreignKeys":  {
+
+                                                     },
+                                     "compositePrimaryKeys":  {
+                                                                  "resources_id":  {
+                                                                                       "name":  "resources_id",
+                                                                                       "columns":  [
+                                                                                                       "id"
+                                                                                                   ]
+                                                                                   }
+                                                              },
+                                     "uniqueConstraints":  {
+                                                               "resources_name_unique":  {
+                                                                                             "name":  "resources_name_unique",
+                                                                                             "columns":  [
+                                                                                                             "name"
+                                                                                                         ]
+                                                                                         }
+                                                           },
+                                     "checkConstraint":  {
+
+                                                         }
+                                 },
+                   "role_resource_permissions":  {
+                                                     "name":  "role_resource_permissions",
+                                                     "columns":  {
+                                                                     "id":  {
+                                                                                "name":  "id",
+                                                                                "type":  "int",
+                                                                                "primaryKey":  false,
+                                                                                "notNull":  true,
+                                                                                "autoincrement":  true
+                                                                            },
+                                                                     "status":  {
+                                                                                    "name":  "status",
+                                                                                    "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                                    "primaryKey":  false,
+                                                                                    "notNull":  false,
+                                                                                    "autoincrement":  false,
+                                                                                    "default":  "\u0027active\u0027"
+                                                                                },
+                                                                     "created_at":  {
+                                                                                        "name":  "created_at",
+                                                                                        "type":  "timestamp",
+                                                                                        "primaryKey":  false,
+                                                                                        "notNull":  true,
+                                                                                        "autoincrement":  false,
+                                                                                        "default":  "(now())"
+                                                                                    },
+                                                                     "updated_at":  {
+                                                                                        "name":  "updated_at",
+                                                                                        "type":  "timestamp",
+                                                                                        "primaryKey":  false,
+                                                                                        "notNull":  true,
+                                                                                        "autoincrement":  false,
+                                                                                        "default":  "(now())"
+                                                                                    },
+                                                                     "deleted_at":  {
+                                                                                        "name":  "deleted_at",
+                                                                                        "type":  "timestamp",
+                                                                                        "primaryKey":  false,
+                                                                                        "notNull":  false,
+                                                                                        "autoincrement":  false
+                                                                                    },
+                                                                     "created_by":  {
+                                                                                        "name":  "created_by",
+                                                                                        "type":  "int",
+                                                                                        "primaryKey":  false,
+                                                                                        "notNull":  false,
+                                                                                        "autoincrement":  false
+                                                                                    },
+                                                                     "updated_by":  {
+                                                                                        "name":  "updated_by",
+                                                                                        "type":  "int",
+                                                                                        "primaryKey":  false,
+                                                                                        "notNull":  false,
+                                                                                        "autoincrement":  false
+                                                                                    },
+                                                                     "role_id":  {
+                                                                                     "name":  "role_id",
+                                                                                     "type":  "int",
+                                                                                     "primaryKey":  false,
+                                                                                     "notNull":  true,
+                                                                                     "autoincrement":  false
+                                                                                 },
+                                                                     "resource_id":  {
+                                                                                         "name":  "resource_id",
+                                                                                         "type":  "int",
+                                                                                         "primaryKey":  false,
+                                                                                         "notNull":  true,
+                                                                                         "autoincrement":  false
+                                                                                     },
+                                                                     "permission_id":  {
+                                                                                           "name":  "permission_id",
+                                                                                           "type":  "int",
+                                                                                           "primaryKey":  false,
+                                                                                           "notNull":  true,
+                                                                                           "autoincrement":  false
+                                                                                       }
+                                                                 },
+                                                     "indexes":  {
+
+                                                                 },
+                                                     "foreignKeys":  {
+                                                                         "role_resource_permissions_role_id_roles_id_fk":  {
+                                                                                                                               "name":  "role_resource_permissions_role_id_roles_id_fk",
+                                                                                                                               "tableFrom":  "role_resource_permissions",
+                                                                                                                               "tableTo":  "roles",
+                                                                                                                               "columnsFrom":  [
+                                                                                                                                                   "role_id"
+                                                                                                                                               ],
+                                                                                                                               "columnsTo":  [
+                                                                                                                                                 "id"
+                                                                                                                                             ],
+                                                                                                                               "onDelete":  "cascade",
+                                                                                                                               "onUpdate":  "no action"
+                                                                                                                           },
+                                                                         "role_resource_permissions_resource_id_resources_id_fk":  {
+                                                                                                                                       "name":  "role_resource_permissions_resource_id_resources_id_fk",
+                                                                                                                                       "tableFrom":  "role_resource_permissions",
+                                                                                                                                       "tableTo":  "resources",
+                                                                                                                                       "columnsFrom":  [
+                                                                                                                                                           "resource_id"
+                                                                                                                                                       ],
+                                                                                                                                       "columnsTo":  [
+                                                                                                                                                         "id"
+                                                                                                                                                     ],
+                                                                                                                                       "onDelete":  "cascade",
+                                                                                                                                       "onUpdate":  "no action"
+                                                                                                                                   },
+                                                                         "role_resource_permissions_permission_id_permissions_id_fk":  {
+                                                                                                                                           "name":  "role_resource_permissions_permission_id_permissions_id_fk",
+                                                                                                                                           "tableFrom":  "role_resource_permissions",
+                                                                                                                                           "tableTo":  "permissions",
+                                                                                                                                           "columnsFrom":  [
+                                                                                                                                                               "permission_id"
+                                                                                                                                                           ],
+                                                                                                                                           "columnsTo":  [
+                                                                                                                                                             "id"
+                                                                                                                                                         ],
+                                                                                                                                           "onDelete":  "cascade",
+                                                                                                                                           "onUpdate":  "no action"
+                                                                                                                                       }
+                                                                     },
+                                                     "compositePrimaryKeys":  {
+                                                                                  "role_resource_permissions_id":  {
+                                                                                                                       "name":  "role_resource_permissions_id",
+                                                                                                                       "columns":  [
+                                                                                                                                       "id"
+                                                                                                                                   ]
+                                                                                                                   }
+                                                                              },
+                                                     "uniqueConstraints":  {
+
+                                                                           },
+                                                     "checkConstraint":  {
+
+                                                                         }
+                                                 },
+                   "roles":  {
+                                 "name":  "roles",
+                                 "columns":  {
+                                                 "id":  {
+                                                            "name":  "id",
+                                                            "type":  "int",
+                                                            "primaryKey":  false,
+                                                            "notNull":  true,
+                                                            "autoincrement":  true
+                                                        },
+                                                 "status":  {
+                                                                "name":  "status",
+                                                                "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                "primaryKey":  false,
+                                                                "notNull":  false,
+                                                                "autoincrement":  false,
+                                                                "default":  "\u0027active\u0027"
+                                                            },
+                                                 "created_at":  {
+                                                                    "name":  "created_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "(now())"
+                                                                },
+                                                 "updated_at":  {
+                                                                    "name":  "updated_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "(now())"
+                                                                },
+                                                 "deleted_at":  {
+                                                                    "name":  "deleted_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "created_by":  {
+                                                                    "name":  "created_by",
+                                                                    "type":  "int",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "updated_by":  {
+                                                                    "name":  "updated_by",
+                                                                    "type":  "int",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "name":  {
+                                                              "name":  "name",
+                                                              "type":  "varchar(255)",
+                                                              "primaryKey":  false,
+                                                              "notNull":  true,
+                                                              "autoincrement":  false
+                                                          },
+                                                 "description":  {
+                                                                     "name":  "description",
+                                                                     "type":  "text",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  false,
+                                                                     "autoincrement":  false
+                                                                 }
+                                             },
+                                 "indexes":  {
+
+                                             },
+                                 "foreignKeys":  {
+
+                                                 },
+                                 "compositePrimaryKeys":  {
+                                                              "roles_id":  {
+                                                                               "name":  "roles_id",
+                                                                               "columns":  [
+                                                                                               "id"
+                                                                                           ]
+                                                                           }
+                                                          },
+                                 "uniqueConstraints":  {
+                                                           "roles_name_unique":  {
+                                                                                     "name":  "roles_name_unique",
+                                                                                     "columns":  [
+                                                                                                     "name"
+                                                                                                 ]
+                                                                                 }
+                                                       },
+                                 "checkConstraint":  {
+
+                                                     }
+                             },
+                   "subscribers":  {
+                                       "name":  "subscribers",
+                                       "columns":  {
+                                                       "id":  {
+                                                                  "name":  "id",
+                                                                  "type":  "int",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  true
+                                                              },
+                                                       "status":  {
+                                                                      "name":  "status",
+                                                                      "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                      "primaryKey":  false,
+                                                                      "notNull":  false,
+                                                                      "autoincrement":  false,
+                                                                      "default":  "\u0027active\u0027"
+                                                                  },
+                                                       "created_at":  {
+                                                                          "name":  "created_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "autoincrement":  false,
+                                                                          "default":  "(now())"
+                                                                      },
+                                                       "updated_at":  {
+                                                                          "name":  "updated_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  true,
+                                                                          "autoincrement":  false,
+                                                                          "default":  "(now())"
+                                                                      },
+                                                       "deleted_at":  {
+                                                                          "name":  "deleted_at",
+                                                                          "type":  "timestamp",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                       "created_by":  {
+                                                                          "name":  "created_by",
+                                                                          "type":  "int",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                       "updated_by":  {
+                                                                          "name":  "updated_by",
+                                                                          "type":  "int",
+                                                                          "primaryKey":  false,
+                                                                          "notNull":  false,
+                                                                          "autoincrement":  false
+                                                                      },
+                                                       "email":  {
+                                                                     "name":  "email",
+                                                                     "type":  "varchar(255)",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  true,
+                                                                     "autoincrement":  false
+                                                                 }
+                                                   },
+                                       "indexes":  {
+
+                                                   },
+                                       "foreignKeys":  {
+
+                                                       },
+                                       "compositePrimaryKeys":  {
+                                                                    "subscribers_id":  {
+                                                                                           "name":  "subscribers_id",
+                                                                                           "columns":  [
+                                                                                                           "id"
+                                                                                                       ]
+                                                                                       }
+                                                                },
+                                       "uniqueConstraints":  {
+                                                                 "subscribers_email_unique":  {
+                                                                                                  "name":  "subscribers_email_unique",
+                                                                                                  "columns":  [
+                                                                                                                  "email"
+                                                                                                              ]
+                                                                                              }
+                                                             },
+                                       "checkConstraint":  {
+
+                                                           }
+                                   },
+                   "testimonials":  {
+                                        "name":  "testimonials",
+                                        "columns":  {
+                                                        "id":  {
+                                                                   "name":  "id",
+                                                                   "type":  "int",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  true,
+                                                                   "autoincrement":  true
+                                                               },
+                                                        "status":  {
+                                                                       "name":  "status",
+                                                                       "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  false,
+                                                                       "autoincrement":  false,
+                                                                       "default":  "\u0027inactive\u0027"
+                                                                   },
+                                                        "created_at":  {
+                                                                           "name":  "created_at",
+                                                                           "type":  "timestamp",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  true,
+                                                                           "autoincrement":  false,
+                                                                           "default":  "(now())"
+                                                                       },
+                                                        "updated_at":  {
+                                                                           "name":  "updated_at",
+                                                                           "type":  "timestamp",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  true,
+                                                                           "autoincrement":  false,
+                                                                           "default":  "(now())"
+                                                                       },
+                                                        "deleted_at":  {
+                                                                           "name":  "deleted_at",
+                                                                           "type":  "timestamp",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  false,
+                                                                           "autoincrement":  false
+                                                                       },
+                                                        "created_by":  {
+                                                                           "name":  "created_by",
+                                                                           "type":  "int",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  false,
+                                                                           "autoincrement":  false
+                                                                       },
+                                                        "updated_by":  {
+                                                                           "name":  "updated_by",
+                                                                           "type":  "int",
+                                                                           "primaryKey":  false,
+                                                                           "notNull":  false,
+                                                                           "autoincrement":  false
+                                                                       },
+                                                        "name":  {
+                                                                     "name":  "name",
+                                                                     "type":  "varchar(255)",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  true,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                        "role":  {
+                                                                     "name":  "role",
+                                                                     "type":  "varchar(255)",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  true,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                        "content":  {
+                                                                        "name":  "content",
+                                                                        "type":  "text",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  true,
+                                                                        "autoincrement":  false
+                                                                    },
+                                                        "avatar":  {
+                                                                       "name":  "avatar",
+                                                                       "type":  "varchar(512)",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  false,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                        "company":  {
+                                                                        "name":  "company",
+                                                                        "type":  "varchar(255)",
+                                                                        "primaryKey":  false,
+                                                                        "notNull":  false,
+                                                                        "autoincrement":  false
+                                                                    }
+                                                    },
+                                        "indexes":  {
+
+                                                    },
+                                        "foreignKeys":  {
+
+                                                        },
+                                        "compositePrimaryKeys":  {
+                                                                     "testimonials_id":  {
+                                                                                             "name":  "testimonials_id",
+                                                                                             "columns":  [
+                                                                                                             "id"
+                                                                                                         ]
+                                                                                         }
+                                                                 },
+                                        "uniqueConstraints":  {
+
+                                                              },
+                                        "checkConstraint":  {
+
+                                                            }
+                                    },
+                   "users":  {
+                                 "name":  "users",
+                                 "columns":  {
+                                                 "id":  {
+                                                            "name":  "id",
+                                                            "type":  "int",
+                                                            "primaryKey":  false,
+                                                            "notNull":  true,
+                                                            "autoincrement":  true
+                                                        },
+                                                 "status":  {
+                                                                "name":  "status",
+                                                                "type":  "enum(\u0027active\u0027,\u0027inactive\u0027)",
+                                                                "primaryKey":  false,
+                                                                "notNull":  false,
+                                                                "autoincrement":  false,
+                                                                "default":  "\u0027active\u0027"
+                                                            },
+                                                 "created_at":  {
+                                                                    "name":  "created_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "(now())"
+                                                                },
+                                                 "updated_at":  {
+                                                                    "name":  "updated_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  true,
+                                                                    "autoincrement":  false,
+                                                                    "default":  "(now())"
+                                                                },
+                                                 "deleted_at":  {
+                                                                    "name":  "deleted_at",
+                                                                    "type":  "timestamp",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "created_by":  {
+                                                                    "name":  "created_by",
+                                                                    "type":  "int",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "updated_by":  {
+                                                                    "name":  "updated_by",
+                                                                    "type":  "int",
+                                                                    "primaryKey":  false,
+                                                                    "notNull":  false,
+                                                                    "autoincrement":  false
+                                                                },
+                                                 "name":  {
+                                                              "name":  "name",
+                                                              "type":  "varchar(255)",
+                                                              "primaryKey":  false,
+                                                              "notNull":  true,
+                                                              "autoincrement":  false
+                                                          },
+                                                 "email":  {
+                                                               "name":  "email",
+                                                               "type":  "varchar(255)",
+                                                               "primaryKey":  false,
+                                                               "notNull":  false,
+                                                               "autoincrement":  false
+                                                           },
+                                                 "password":  {
+                                                                  "name":  "password",
+                                                                  "type":  "text",
+                                                                  "primaryKey":  false,
+                                                                  "notNull":  true,
+                                                                  "autoincrement":  false
+                                                              },
+                                                 "avatar":  {
+                                                                "name":  "avatar",
+                                                                "type":  "varchar(512)",
+                                                                "primaryKey":  false,
+                                                                "notNull":  false,
+                                                                "autoincrement":  false
+                                                            },
+                                                 "role_id":  {
+                                                                 "name":  "role_id",
+                                                                 "type":  "int",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  false,
+                                                                 "autoincrement":  false
+                                                             },
+                                                 "reset_token":  {
+                                                                     "name":  "reset_token",
+                                                                     "type":  "varchar(255)",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  false,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                 "reset_expires":  {
+                                                                       "name":  "reset_expires",
+                                                                       "type":  "timestamp",
+                                                                       "primaryKey":  false,
+                                                                       "notNull":  false,
+                                                                       "autoincrement":  false
+                                                                   },
+                                                 "facebook_id":  {
+                                                                     "name":  "facebook_id",
+                                                                     "type":  "varchar(255)",
+                                                                     "primaryKey":  false,
+                                                                     "notNull":  false,
+                                                                     "autoincrement":  false
+                                                                 },
+                                                 "google_id":  {
+                                                                   "name":  "google_id",
+                                                                   "type":  "varchar(255)",
+                                                                   "primaryKey":  false,
+                                                                   "notNull":  false,
+                                                                   "autoincrement":  false
+                                                               },
+                                                 "line_id":  {
+                                                                 "name":  "line_id",
+                                                                 "type":  "varchar(255)",
+                                                                 "primaryKey":  false,
+                                                                 "notNull":  false,
+                                                                 "autoincrement":  false
+                                                             }
+                                             },
+                                 "indexes":  {
+
+                                             },
+                                 "foreignKeys":  {
+                                                     "users_role_id_roles_id_fk":  {
+                                                                                       "name":  "users_role_id_roles_id_fk",
+                                                                                       "tableFrom":  "users",
+                                                                                       "tableTo":  "roles",
+                                                                                       "columnsFrom":  [
+                                                                                                           "role_id"
+                                                                                                       ],
+                                                                                       "columnsTo":  [
+                                                                                                         "id"
+                                                                                                     ],
+                                                                                       "onDelete":  "no action",
+                                                                                       "onUpdate":  "no action"
+                                                                                   }
+                                                 },
+                                 "compositePrimaryKeys":  {
+                                                              "users_id":  {
+                                                                               "name":  "users_id",
+                                                                               "columns":  [
+                                                                                               "id"
+                                                                                           ]
+                                                                           }
+                                                          },
+                                 "uniqueConstraints":  {
+                                                           "users_email_unique":  {
+                                                                                      "name":  "users_email_unique",
+                                                                                      "columns":  [
+                                                                                                      "email"
+                                                                                                  ]
+                                                                                  },
+                                                           "users_facebook_id_unique":  {
+                                                                                            "name":  "users_facebook_id_unique",
+                                                                                            "columns":  [
+                                                                                                            "facebook_id"
+                                                                                                        ]
+                                                                                        },
+                                                           "users_google_id_unique":  {
+                                                                                          "name":  "users_google_id_unique",
+                                                                                          "columns":  [
+                                                                                                          "google_id"
+                                                                                                      ]
+                                                                                      },
+                                                           "users_line_id_unique":  {
+                                                                                        "name":  "users_line_id_unique",
+                                                                                        "columns":  [
+                                                                                                        "line_id"
+                                                                                                    ]
+                                                                                    }
+                                                       },
+                                 "checkConstraint":  {
+
+                                                     }
+                             }
+               },
+    "views":  {
+
+              },
+    "_meta":  {
+                  "schemas":  {
+
+                              },
+                  "tables":  {
+
+                             },
+                  "columns":  {
+
+                              }
+              },
+    "internal":  {
+                     "tables":  {
+
+                                },
+                     "indexes":  {
+
+                                 }
+                 }
+}
